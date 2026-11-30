@@ -47,17 +47,17 @@ in
           maxUnsupportedTimeInS = 86400;
         };
 
-        extraConfig = ''
-          # Used by the cuda-packages exhaustive jobset
-          allow_import_from_derivation = true
+        evaluatorSettings = {
+          allow_import_from_derivation = true;
+          evaluator_workers = 12;
+          evaluator_max_memory_size = 4096;
+        };
 
+        extraConfig = ''
           # Defaults to bzip2.
           # Note that CNO Hydra sets `compress_build_logs = false`
           # and `upload_logs_to_binary_cache = true` instead.
           compress_build_logs_compression = zstd
-
-          evaluator_workers = 12
-          evaluator_max_memory_size = 4096
 
           # Makes the build page tail live logs from `hydra-ws` instead of
           # waiting for the finished log file. Routed below.
