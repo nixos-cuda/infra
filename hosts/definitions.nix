@@ -101,6 +101,7 @@ in
       {
         nixpkgs.system = "aarch64-darwin";
         system.stateVersion = 7;
+        users.knownUsers = [ "hydra-queue-builder" ];
       }
       ../profiles/hydra-builder.nix
     ];
