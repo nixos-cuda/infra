@@ -8,7 +8,6 @@
 # provides.
 {
   inputs,
-  pkgs,
   lib,
   isLinux,
   isDarwin,
@@ -16,7 +15,6 @@
 }:
 let
   hydraNixOSModules = "${inputs.nixpkgs-hydra}/nixos/modules/services/continuous-integration/hydra";
-  hydraDarwinModules = "${inputs.hydra}/darwin-modules";
 in
 {
   disabledModules = [ "services/continuous-integration/hydra/default.nix" ];
@@ -27,12 +25,8 @@ in
       "${hydraNixOSModules}/default.nix"
     ]
     ++ lib.optionals isDarwin [
-      "${hydraDarwinModules}/builder-module.nix"
+      ../darwin-modules/builder.nix
     ];
 
   nixpkgs.overlays = [ (import ../overlay.nix inputs) ];
-
-  services = lib.optionalAttrs isDarwin {
-    hydra-queue-builder-dev.package = pkgs.hydra-builder;
-  };
 }

@@ -186,22 +186,6 @@
         "type": "github"
       }
     },
-    "hydra": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795543488,
-        "narHash": "sha256-KlxcjZs0EKhvAggPeTtr2vMj4hQUaTzdJCbL1HR+f6c=",
-        "owner": "NixOS",
-        "repo": "hydra",
-        "rev": "e181b587af32365897c215c443b0389657bfdc23",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "hydra",
-        "type": "github"
-      }
-    },
     "hydra-dashboard": {
       "flake": false,
       "locked": {
@@ -336,7 +320,6 @@
         "git-hooks-nix": "git-hooks-nix",
         "grafana-dashboards": "grafana-dashboards",
         "harmonia": "harmonia",
-        "hydra": "hydra",
         "hydra-dashboard": "hydra-dashboard",
         "hydra-github-app": "hydra-github-app",
         "nix-darwin": "nix-darwin",
