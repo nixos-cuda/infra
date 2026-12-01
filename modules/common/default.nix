@@ -54,6 +54,8 @@
     inputs.sops-nix.darwinModules.sops
     {
       power.sleep.computer = "never";
+      power.sleep.display = "never";
+      power.sleep.harddisk = "never";
     }
   ];
 
