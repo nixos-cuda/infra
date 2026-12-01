@@ -52,6 +52,9 @@
   ]
   ++ lib.optionals isDarwin [
     inputs.sops-nix.darwinModules.sops
+    {
+      power.sleep.computer = "never";
+    }
   ];
 
   time.timeZone = "Europe/Paris";

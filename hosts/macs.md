@@ -14,7 +14,7 @@
    https://hydra.nixos.org/job/nix/maintenance-2.34/binaryTarball.aarch64-darwin
    (make sure Nix version matches the on in the current channel).
 9. Run `./install --yes --no-channel-add --daemon`.
-10. Run `echo 'PATH=$PATH:/nix/var/nix/profiles/default/bin' >> ~/.zshrc` to make
+10. Run `echo 'PATH=$PATH:/nix/var/nix/profiles/default/bin' >> ~/.zshenv` to make
     sure Nix binaries are in PATH when connecting over SSH.
 11. Deploy nix-darwin system with `deploy` command.
 12. Cleanup root profile on the machine with `sudo nix profile remove nix nix-manual nss-cacert`.

@@ -101,7 +101,34 @@ in
       {
         nixpkgs.system = "aarch64-darwin";
         system.stateVersion = 7;
-        users.knownUsers = [ "hydra-queue-builder" ];
+      }
+      ../profiles/hydra-builder.nix
+    ];
+  };
+  ttn1-02 = {
+    purpose = "CPU builder";
+    ip = null; # public IP not known yet
+    cores = 16;
+    max-jobs = 2;
+    speedFactor = 4;
+    profiles = [
+      {
+        nixpkgs.system = "aarch64-darwin";
+        system.stateVersion = 7;
+      }
+      ../profiles/hydra-builder.nix
+    ];
+  };
+  ttn1-03 = {
+    purpose = "CPU builder";
+    ip = null; # public IP not known yet
+    cores = 16;
+    max-jobs = 2;
+    speedFactor = 4;
+    profiles = [
+      {
+        nixpkgs.system = "aarch64-darwin";
+        system.stateVersion = 7;
       }
       ../profiles/hydra-builder.nix
     ];

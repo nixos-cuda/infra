@@ -51,6 +51,10 @@ keys:
 
   # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMOoYoXf1ypQp8a8b7aBLQWzvMN8KmAfrTfedAInp4sl
   - &ttn1-01 age19lzcdagzwuamgjp3swhuhs45fzscymnjllxc6jpt0m96gkh6e4aq25nyur
+  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC41PTleG86zYfOcb0PpEZavPxVwM742ODpPKAEMimu6
+  - &ttn1-02 age15gh7ckgjw0nrzjez4ur5xwdw06lukvsm8kg04hvszp884dw3s57qw3clum
+  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN8IQ86vnA/HgASBEsOTbQ7qwUtNbdFi8CiX7g4Rgjoa
+  - &ttn1-03 age1kpsp83j4fvq8hl5mpt70dtpc5p2jxj3vdampme3wwgpx3fw0vqqq7qj9xq
 
 # Note: the first matching rule wins, so keep the specific rules above the
 # catch-all for the repository-level `.secrets.yaml`.
@@ -76,6 +80,8 @@ creation_rules:
       - *brv1-07
       - *brv1-08
       - *ttn1-01
+      - *ttn1-02
+      - *ttn1-03
       - *gaetan
       - *yuriy
   - path_regex: hosts/configs/htz1-01/secrets-grafana\.yaml$
