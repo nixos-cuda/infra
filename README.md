@@ -28,6 +28,8 @@ Accounts of currently available hardware and access.
 | htz1-03  | GPU builder                                                         | `htz1-03.nixos-cuda.org` - 144.76.101.55  | x86_64-linux   | RTX 4000 ada (SFF) | Ada Lovelace     |
 | htz1-04  | GPU builder                                                         | `htz1-04.nixos-cuda.org` - 95.216.72.164  | x86_64-linux   | GeForce GTX 1080   | Pascal           |
 | ttn1-01  | CPU builder                                                         | `ttn1-01.nixos-cuda.org`                  | aarch64-darwin | -                  | -                |
+| ttn1-02  | CPU builder                                                         | `ttn1-02.nixos-cuda.org`                  | aarch64-darwin | -                  | -                |
+| ttn1-03  | CPU builder                                                         | `ttn1-03.nixos-cuda.org`                  | aarch64-darwin | -                  | -                |
 | oxi1-01  | CPU builder (provided by [Oxide computers](https://oxide.computer)) | `oxi1-01.nixos-cuda.org` - 45.154.216.84  | x86_64-linux   | -                  | -                |
 | oxi1-02  | CPU builder (provided by [Oxide computers](https://oxide.computer)) | `oxi1-02.nixos-cuda.org` - 45.154.216.166 | x86_64-linux   | -                  | -                |
 | brv1-01  | CPU builder (provided by [NVIDIA](https://www.nvidia.com))          | `brv1-01.nixos-cuda.org` - 54.235.229.247 | x86_64-linux   | -                  | -                |
