@@ -66,6 +66,7 @@
             ../modules/common
             {
               networking.hostName = hostname;
+              networking.computerName = hostname;
 
               nix.settings = rec {
                 max-jobs = hostCfg.max-jobs;
