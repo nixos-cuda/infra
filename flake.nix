@@ -4,13 +4,6 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11-small";
 
-    # Hydra's Rust rewrite landed after 26.05, so the Hydra packages and the
-    # `services.hydra{,-builder}` modules come from unstable while the rest of
-    # the fleet stays on stable. Cf. vendor/hydra/README.md.
-    # A full nixpkgs on purpose: the packages must be built against the same
-    # package set as the modules they are written for.
-    nixpkgs-hydra.url = "github:nixos/nixpkgs/nixos-unstable-small";
-
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -140,6 +133,7 @@
           };
         };
 
+      flake.overlays.hydra = import ./vendor/hydra/overlay.nix;
       flake.hydraJobs = builtins.mapAttrs (_: v: { inherit (v) x86_64-linux; }) {
         inherit (self) packages devShells checks;
       };
