@@ -7,9 +7,11 @@
 # `hosts/htz1-01/hydra/builders.nix`.
 {
   config,
+  inputs,
   hosts,
   lib,
   isLinux,
+  isDarwin,
   ...
 }:
 let
@@ -27,7 +29,9 @@ let
   ];
 in
 {
-  imports = [ ../../vendor/hydra/nixos-modules ];
+  imports = lib.optionals isDarwin [
+    ../../vendor/hydra/darwin-modules/builder.nix
+  ];
 
   options._hydraBuilder = {
     enable = lib.mkEnableOption "the Hydra build agent on this builder";
@@ -83,5 +87,7 @@ in
         supportedFeatures = defaultFeatures ++ cfg.extraSupportedFeatures;
       };
     };
+
+    nixpkgs.overlays = [ inputs.self.overlays.hydra ];
   };
 }

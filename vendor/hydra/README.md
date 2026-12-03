@@ -1,26 +1,8 @@
-# Hydra (Rust rewrite) from unstable
-
-Hydra's Rust rewrite of the queue runner, evaluator and WebSocket log server
-landed in nixpkgs via
-[NixOS/nixpkgs#563797](https://github.com/NixOS/nixpkgs/pull/563797) (merged
-2026-10-04, `1becb0e39d8e9c0fb8168fa575a084128d59584e`), which is after the
-26.05 branch-off. The rest of the fleet runs stable, so the Hydra packages and
-their NixOS modules come from the separate `nixpkgs-hydra` input
-(`nixos-unstable-small`) instead.
-
-These files used to be verbatim copies of the PR's packages and modules. Now
-that it is merged, only the glue and our own patches live here:
+# Hydra
 
 | Path | What it does |
 | --- | --- |
-| `overlay.nix` | Takes `hydra`, `hydra-{builder,evaluator,queue-runner,ws}` from `nixpkgs-hydra` and applies `patches/` |
-| `nixos-modules/default.nix` | Imports `services.hydra{,-builder}` from `nixpkgs-hydra`, disabling stable's Hydra module |
 | `patches/` | Fixes not upstream yet |
-
-The packages are taken from the other package set as-is, so they are built
-against the nixpkgs their modules were written for; the modules themselves are
-evaluated by *our* `lib` and alongside *our* postgresql/systemd modules, which
-works today but is the thing most likely to break on an input bump.
 
 ## Our patches
 
@@ -61,10 +43,9 @@ input.
 
 ## Dropping this
 
-Once our stable nixpkgs carries the rewrite (26.11), and the patches are either
-upstreamed or no longer needed:
+Once the patches are either upstreamed or no longer needed:
 
-1. drop the `nixpkgs-hydra` input from `flake.nix`,
-2. delete this directory,
-3. drop the `vendor/hydra/nixos-modules` import from `hosts/htz1-01/hydra` and
-   from `modules/common/hydra-builder.nix`.
+1. delete this directory,
+2. remove `overlays.hydra` from `flake.nix`
+2. drop the `inputs.self.overlays.hydra` overlay from `hosts/config/htz1-01/hydra/default.nix`
+   and `modules/common/hydra-builder.nix`.

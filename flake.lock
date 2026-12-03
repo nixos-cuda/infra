@@ -262,22 +262,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-hydra": {
-      "locked": {
-        "lastModified": 1795926646,
-        "narHash": "sha256-dWGDjjYTf48022O6ABGHb724GG7S3qDf/BiYEHSw5lU=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "ebe7efa7572dcf8cac6afe2bba35317d69a76aa6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable-small",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1747958103,
@@ -324,7 +308,6 @@
         "hydra-github-app": "hydra-github-app",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_3",
-        "nixpkgs-hydra": "nixpkgs-hydra",
         "sops-nix": "sops-nix"
       }
     },
