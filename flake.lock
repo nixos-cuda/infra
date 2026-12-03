@@ -212,11 +212,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795207047,
-        "narHash": "sha256-XE87dYi244/SDuPMFedyVKE/ljK+5JYWOWddfDGbzM0=",
+        "lastModified": 1796311752,
+        "narHash": "sha256-cDxtD41Jud/XKxtDrtp2BBWEcS7R9wd1F5Q1kDa2gls=",
         "owner": "YorikSar",
         "repo": "hydra-github-app",
-        "rev": "9475491210a59fb64c4762ba92fd3fa712848aa8",
+        "rev": "4e08e004941229312145407eb3d65691f4102c46",
         "type": "github"
       },
       "original": {
