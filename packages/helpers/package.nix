@@ -2,6 +2,8 @@
   lib,
   rustPlatform,
   clippy,
+  aws-lc,
+  pkg-config,
 }:
 rustPlatform.buildRustPackage {
   name = "helpers";
@@ -17,6 +19,8 @@ rustPlatform.buildRustPackage {
 
   cargoLock.lockFile = ./Cargo.lock;
 
+  buildInputs = [ aws-lc ];
+  nativeBuildInputs = [ pkg-config ];
   nativeCheckInputs = [ clippy ];
   preCheck = ''
     echo "Running clippy..."
