@@ -6,6 +6,6 @@
       # Seriously, rate-limiting requires a third party plug-in?
       "github.com/mholt/caddy-ratelimit@v0.1.0"
     ];
-    hash = "sha256-nYE5/88oJ9Od6ohlzfr3uybPlNnrqnPccmIqyn1Kz7E=";
+    hash = "sha256-Vup9N2cWtd3pznLRdFpzOnwHZ8QvbyKRfYl7t2b8EnM=";
   };
 }
