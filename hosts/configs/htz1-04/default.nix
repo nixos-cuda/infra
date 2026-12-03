@@ -6,7 +6,9 @@
 
   # GTX 1080
   _nvidia = {
-    enable = true;
+    # TODO: disabling NVIDIA support as the GPU is not working anyway.
+    # Also, Pascal is not supported on 26.11 which prevents us from updating.
+    enable = false;
     cudaCapabilities = [ "6.1" ];
     openSourceKernelModules = false;
     requiredMountsOnFeatures = [ "cuda-pascal" ];
