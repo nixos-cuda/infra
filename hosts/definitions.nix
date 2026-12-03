@@ -1,6 +1,5 @@
 let
   byOxide = "(provided by [Oxide computers](https://oxide.computer))";
-  byNvidia = "(provided by [NVIDIA](https://www.nvidia.com))";
 in
 {
   #############
@@ -131,106 +130,6 @@ in
         system.stateVersion = 7;
       }
       ../profiles/hydra-builder.nix
-    ];
-  };
-
-  ########
-  # BREV #
-  ########
-  brv1-01 = {
-    purpose = "CPU builder ${byNvidia}";
-    ip = "54.235.229.247";
-    cores = 32;
-    max-jobs = 2;
-    speedFactor = 4;
-    profiles = [
-      ../profiles/hardware/brev-32-x86.nix
-      ../profiles/hydra-builder.nix
-      { system.stateVersion = "25.05"; }
-    ];
-  };
-  brv1-02 = {
-    purpose = "CPU builder ${byNvidia}";
-    ip = "3.88.168.65";
-    cores = 32;
-    max-jobs = 2;
-    speedFactor = 4;
-    profiles = [
-      ../profiles/hardware/brev-32-x86.nix
-      ../profiles/hydra-builder.nix
-      { system.stateVersion = "25.05"; }
-    ];
-  };
-  brv1-03 = {
-    purpose = "CPU builder ${byNvidia}";
-    ip = "98.84.33.137";
-    cores = 32;
-    max-jobs = 2;
-    speedFactor = 4;
-    profiles = [
-      ../profiles/hardware/brev-32-x86.nix
-      ../profiles/hydra-builder.nix
-      { system.stateVersion = "25.05"; }
-    ];
-  };
-  brv1-04 = {
-    purpose = "CPU builder ${byNvidia}";
-    ip = "44.192.102.46";
-    cores = 32;
-    max-jobs = 2;
-    speedFactor = 4;
-    profiles = [
-      ../profiles/hardware/brev-32-x86.nix
-      ../profiles/hydra-builder.nix
-      { system.stateVersion = "25.05"; }
-    ];
-  };
-  brv1-05 = {
-    purpose = "CPU builder ${byNvidia}";
-    ip = "3.81.157.120";
-    cores = 32;
-    max-jobs = 2;
-    speedFactor = 4;
-    profiles = [
-      ../profiles/hardware/brev-32-aarch64.nix
-      ../profiles/hydra-builder.nix
-      { system.stateVersion = "25.05"; }
-    ];
-  };
-  brv1-06 = {
-    purpose = "CPU builder ${byNvidia}";
-    ip = "54.210.202.168";
-    cores = 32;
-    max-jobs = 2;
-    speedFactor = 4;
-    profiles = [
-      ../profiles/hardware/brev-32-aarch64.nix
-      ../profiles/hydra-builder.nix
-      { system.stateVersion = "25.05"; }
-    ];
-  };
-  brv1-07 = {
-    purpose = "CPU builder ${byNvidia}";
-    ip = "184.72.199.142";
-    cores = 32;
-    max-jobs = 2;
-    speedFactor = 4;
-    profiles = [
-      ../profiles/hardware/brev-32-aarch64.nix
-      ../profiles/hydra-builder.nix
-      { system.stateVersion = "25.05"; }
-    ];
-  };
-  brv1-08 = {
-    purpose = "CPU builder ${byNvidia}";
-    ip = "3.89.64.43";
-    cores = 32;
-    max-jobs = 2;
-    speedFactor = 4;
-    profiles = [
-      ../profiles/hardware/brev-32-aarch64.nix
-      ../profiles/hydra-builder.nix
-      { system.stateVersion = "25.05"; }
     ];
   };
 }

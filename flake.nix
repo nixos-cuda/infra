@@ -118,7 +118,9 @@
               pkgs.clippy
               pkgs.rustfmt
             ]
-            ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin pkgs.libiconv;
+            ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+              pkgs.libiconv
+            ];
           };
           packages =
             let
