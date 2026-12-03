@@ -2,7 +2,7 @@
   description = "NixOS configuration for nix-community CUDA infrastructure";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05-small";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11-small";
 
     # Hydra's Rust rewrite landed after 26.05, so the Hydra packages and the
     # `services.hydra{,-builder}` modules come from unstable while the rest of
@@ -12,7 +12,7 @@
     nixpkgs-hydra.url = "github:nixos/nixpkgs/nixos-unstable-small";
 
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
