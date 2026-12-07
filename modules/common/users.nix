@@ -16,6 +16,7 @@ let
   ) (lib.attrNames config.nixos-cuda.users);
 in
 {
+  imports = lib.optionals isDarwin [ ../../vendor/nix-darwin/openssh.nix ];
   options.nixos-cuda = lib.mkOption {
     type = lib.types.submodule { imports = [ ../../users.nix ]; };
   };
@@ -43,6 +44,7 @@ in
       };
     })
     (lib.optionalAttrs isDarwin {
+      services.openssh.allowUsers = userNames;
       users = {
         users.nix = { };
         knownUsers = userNames;
@@ -50,37 +52,10 @@ in
           gid = 555;
           members = userNames;
         };
-        # Allow SSH access for these users
-        groups."com.apple.access_ssh" = {
-          gid = 399;
-          members = userNames;
-        };
         knownGroups = [
           "nix-wheel"
-          "com.apple.access_ssh"
         ];
       };
-
-      system.activationScripts.groups.text =
-        let
-          group = config.users.groups."com.apple.access_ssh";
-          dsclGroup = lib.escapeShellArg "/Groups/${group.name}";
-        in
-        lib.mkBefore ''
-          if ! dscl . -read ${dsclGroup} PrimaryGroupID 2> /dev/null; then
-            # SSH access must be enabled for all users, check the back up group
-            if ! dscl . -read ${dsclGroup}-disabled PrimaryGroupID 2> /dev/null; then
-              echo "neither ${group.name} nor ${group.name}-disabled group found, don't know what to do" >&2
-              exit 1
-            fi
-            echo "restoring com.apple.access_ssh group" >&2
-            if dscl . -read ${dsclGroup} > /dev/null 2> /dev/null; then
-              echo "deleting stub com.apple.access_ssh group" >&2
-              dscl . -delete ${dsclGroup}
-            fi
-            dscl . -change ${dsclGroup}-disabled RecordName ${group.name}-disabled ${group.name}
-          fi
-        '';
 
       security.sudo.extraConfig = ''
         %nix-wheel ALL = NOPASSWD: ALL
