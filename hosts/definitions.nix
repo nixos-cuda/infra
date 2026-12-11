@@ -97,11 +97,9 @@ in
     max-jobs = 2;
     speedFactor = 4;
     profiles = [
-      {
-        nixpkgs.system = "aarch64-darwin";
-        system.stateVersion = 7;
-      }
+      ../profiles/hardware/mac.nix
       ../profiles/hydra-builder.nix
+      { system.stateVersion = 7; }
     ];
   };
   ttn1-02 = {
@@ -111,11 +109,9 @@ in
     max-jobs = 2;
     speedFactor = 4;
     profiles = [
-      {
-        nixpkgs.system = "aarch64-darwin";
-        system.stateVersion = 7;
-      }
+      ../profiles/hardware/mac.nix
       ../profiles/hydra-builder.nix
+      { system.stateVersion = 7; }
     ];
   };
   ttn1-03 = {
@@ -125,11 +121,9 @@ in
     max-jobs = 2;
     speedFactor = 4;
     profiles = [
-      {
-        nixpkgs.system = "aarch64-darwin";
-        system.stateVersion = 7;
-      }
+      ../profiles/hardware/mac.nix
       ../profiles/hydra-builder.nix
+      { system.stateVersion = 7; }
     ];
   };
 }
