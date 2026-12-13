@@ -2,12 +2,33 @@
 {
   config,
   inputs,
+  lib,
+  pkgs,
   ...
 }:
 let
   baseDomain = "nixos-cuda.org";
   cfg = config.services.hydra;
   anubisCfg = config.services.anubis.instances."hydra-server";
+  ietsClassic = inputs.iets.packages.${pkgs.stdenv.hostPlatform.system}.classic;
+  ietsEvalJobs = pkgs.writeShellScript "hydra-iets-eval-jobs" ''
+    # Hydra starts legacy invocations with this option. Their <input/...> lookup
+    # needs pure-eval disabled in IETS, while restrict-eval still applies.
+    if [[ $1 == --option && $2 == restrict-eval ]]; then
+      set -- --option pure-eval false "$@"
+    elif [[ $1 == --option && $2 == eval-cache && $4 == --flake && $5 == github:* && $6 == --select ]]; then
+      # Hydra already locks the GitHub ref. IETS can load it with getFlake,
+      # but its eval-jobs --flake option only supports local roots.
+      evalCache=$3
+      flakeRef=$5
+      flakeSelector=$7
+      shift 7
+      set -- --option eval-cache "$evalCache" --option pure-eval true \
+        --expr '{ hydraFlake }: { flake = builtins.getFlake hydraFlake; }' \
+        --argstr hydraFlake "$flakeRef" --select "{ flake }: ($flakeSelector) flake" "$@"
+    fi
+    exec ${ietsClassic}/bin/nix-eval-jobs "$@"
+  '';
 in
 {
   imports = [
@@ -16,6 +37,13 @@ in
   ];
 
   nixpkgs.overlays = [ inputs.self.overlays.hydra ];
+
+  # Hydra invokes this path directly and the classic name selects its nix-eval-jobs interface.
+  systemd.services.hydra-evaluator.environment = {
+    HYDRA_PROGRAM_NIX_EVAL_JOBS = lib.mkForce "${ietsEvalJobs}";
+    # The stock executable for IETS_NIX_FALLBACK=always, outside the service's PATH.
+    IETS_NIX_BIN_DIR = "${pkgs.nix-eval-jobs}/bin";
+  };
 
   services =
     let
