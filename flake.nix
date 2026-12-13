@@ -46,6 +46,9 @@
       inputs.git-hooks-nix.follows = "git-hooks-nix";
     };
 
+    # Includes restricted evaluation and legacy jobset lookup fixes after v0.4.1.
+    iets.url = "github:numtide/iets/1e5aae36bbc046f0d4086df95aea6ef60da50c3a";
+
     # Sources for grafana dashboards
     grafana-dashboards = {
       url = "github:rfmoz/grafana-dashboards";
