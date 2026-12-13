@@ -16,7 +16,6 @@ let
   ) (lib.attrNames config.nixos-cuda.users);
 in
 {
-  imports = lib.optionals isDarwin [ ../../vendor/nix-darwin/openssh.nix ];
   options.nixos-cuda = lib.mkOption {
     type = lib.types.submodule { imports = [ ../../users.nix ]; };
   };
