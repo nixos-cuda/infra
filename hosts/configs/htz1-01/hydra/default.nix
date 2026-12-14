@@ -10,7 +10,7 @@ let
   baseDomain = "nixos-cuda.org";
   cfg = config.services.hydra;
   anubisCfg = config.services.anubis.instances."hydra-server";
-  ietsClassic = inputs.iets.packages.${pkgs.stdenv.hostPlatform.system}.classic;
+  iets = inputs.iets.packages.${pkgs.stdenv.hostPlatform.system}.default;
   ietsEvalJobs = pkgs.writeShellScript "hydra-iets-eval-jobs" ''
     # Hydra starts legacy invocations with this option. Their <input/...> lookup
     # needs pure-eval disabled in IETS, while restrict-eval still applies.
@@ -27,7 +27,7 @@ let
         --expr '{ hydraFlake }: { flake = builtins.getFlake hydraFlake; }' \
         --argstr hydraFlake "$flakeRef" --select "{ flake }: ($flakeSelector) flake" "$@"
     fi
-    exec ${ietsClassic}/bin/nix-eval-jobs "$@"
+    exec ${lib.getExe iets} nix-eval-jobs "$@"
   '';
 in
 {
@@ -38,7 +38,6 @@ in
 
   nixpkgs.overlays = [ inputs.self.overlays.hydra ];
 
-  # Hydra invokes this path directly and the classic name selects its nix-eval-jobs interface.
   systemd.services.hydra-evaluator.environment = {
     HYDRA_PROGRAM_NIX_EVAL_JOBS = lib.mkForce "${ietsEvalJobs}";
     # The stock executable for IETS_NIX_FALLBACK=always, outside the service's PATH.
