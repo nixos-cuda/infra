@@ -42,7 +42,11 @@ in
     HYDRA_PROGRAM_NIX_EVAL_JOBS = lib.mkForce "${ietsEvalJobs}";
     # The stock executable for IETS_NIX_FALLBACK=always, outside the service's PATH.
     IETS_NIX_BIN_DIR = "${pkgs.nix-eval-jobs}/bin";
+    # Use ad-hoc socket to distribute eval happening in IFDs across our build farm
+    NIX_DAEMON_SOCKET_PATH = config.services.hydra.adHoc.socketPath;
   };
+
+  users.groups.hydra-ad-hoc.members = [ "hydra" ];
 
   services =
     let
@@ -89,6 +93,8 @@ in
           # waiting for the finished log file. Routed below.
           ws_endpoint = wss://${hydraURL}/ws
         '';
+
+        adHoc.enable = true;
       };
       postgresqlBackup.enable = true;
 
