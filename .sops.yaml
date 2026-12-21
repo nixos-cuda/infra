@@ -4,57 +4,28 @@ keys:
 
   # Hosts, each derived from the host's /etc/ssh/ssh_host_ed25519_key.pub
   # with `ssh-to-age`:
-  #   nix run github:Mic92/ssh-to-age -- -i /etc/ssh/ssh_host_ed25519_key.pub
-  #
-  #
-  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKXeZfqYHdhw0f213fo5qY054LIP7NxWox5UWyp7HfGn root@htz1-01
+  #   nix run nixpkgs#ssh-to-age -- -i /etc/ssh/ssh_host_ed25519_key.pub
+
+  ## begin host keys
+  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKXeZfqYHdhw0f213fo5qY054LIP7NxWox5UWyp7HfGn
   - &htz1-01 age10gwas7dvxejard74mzsfhggphea0rax463fzlj4agyk3gcxmjc7slxx5vd
-
-  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBEwzY+IkGbTLK7FDTVOHYEhYt9oxHGPx3p0pkMBReiZ root@htz1-02 (atlas)
+  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBEwzY+IkGbTLK7FDTVOHYEhYt9oxHGPx3p0pkMBReiZ
   - &htz1-02 age1q2x43wszgg8tp6e5x5ntgglhcn0etn6e6n9ff4yska8l6ald2flsgyq5cc
-
-  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMtqgoU8yr3YYFuDIRwm+BbxnkYVtdJ5H0ue66QL+/8K root@htz1-04 (pascal)
-  - &htz1-04 age1h0647zsumt78h9rgdjpzq08lxjjlkzr0xlwztz8ln7zavprmrajsltlgqr
-
-  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIJnN2QprSW/RBkQQuUDezsqjGrsGak5Fo897CkysGvB root@htz1-03 (ada)
-  - &htz1-03 age1qyzhx0afpzf3t9mv7gfw0ka3dgmv9v99rh9ks05ws32w9grgydlqydgueg
-
-  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJzcW06o32bJ/bdIgyRoDvL86HwF2MmO+iVUDs6qHkUn root@oxi1-01
+  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMtqgoU8yr3YYFuDIRwm+BbxnkYVtdJ5H0ue66QL+/8K
+  - &htz1-03 age1h0647zsumt78h9rgdjpzq08lxjjlkzr0xlwztz8ln7zavprmrajsltlgqr
+  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIJnN2QprSW/RBkQQuUDezsqjGrsGak5Fo897CkysGvB
+  - &htz1-04 age1qyzhx0afpzf3t9mv7gfw0ka3dgmv9v99rh9ks05ws32w9grgydlqydgueg
+  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJzcW06o32bJ/bdIgyRoDvL86HwF2MmO+iVUDs6qHkUn
   - &oxi1-01 age1w5dee3mzy4n2ukhhtseczym5jgxc85c77rrw586df0vcppc37fhq6fqpn4
-
-  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID9pppAkVGQPrih9r2paU2SPQ1bK/epRYNlu0hbwf7ac root@oxi1-02
+  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID9pppAkVGQPrih9r2paU2SPQ1bK/epRYNlu0hbwf7ac
   - &oxi1-02 age1fm6hy2vu38qk7wdqjapmhuhqjfl3fmhz0wxzyeuked7v7g2jfe9q24purr
-
-  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF7h2lldqkKbs6duk9GHc8wr3BXr5mvjbJQRH5T6snLU
-  - &brv1-01 age1h493vepnlf22sf3mgv9wnag6r6ryjqfcj2djuje66pqydhl9hejq49q3he
-
-  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIITcm3mWrIX6ZSepoH/VGqHYq2yFqp4PBCVcem97gQfm
-  - &brv1-02 age100kzyhp2pkq2a7wvuju3mea7ncf2fuk8v2za5370pn0xtk88uysq0kmdwe
-
-  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG4oRMM3VvH80NaLi2aErO8AObIyfXb8HdYCjKCsu9Vk
-  - &brv1-03 age1z4gc83wk35fsa8eqwkc5d28eptlcmp4f5pq8lnp48mmyujxges8sxva309
-
-  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN86IQ9FWnKRJY10MCqtxDZp91jsNwEFGTp538BRNqxP
-  - &brv1-04 age1rasqlr3577haqyxvjrp6v7t8j30c5adpplmpcvrtge4hzaj0j9jq5t0n0a
-
-  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL/c4stS6X7YN4igOZHXK9Dbgi+0vah3QBNrwqrMJfNB root@brv1-05
-  - &brv1-05 age14mtc4gmq2925r6el7xe9fgneqepvxwxm0l993l7jp3txyjq24fzsy54lzk
-
-  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK+/t2DWDQayECEYeDGgjhHyrgaMV2aBqnzXf97Hb0Pt
-  - &brv1-06 age1jg09lfk0pjdgxdajplxzr77hqqkauxgypfx5q3fjaedd9jzygcpsvahreq
-
-  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICwkBWc0KEhOrZTAL9gon9jw2LtooxT09IDIJ8ePxHjj
-  - &brv1-07 age1juk6vggrlnnn9ar04a75de55tet957s8nc9702qqkhp5ttcuyd7s8g8vul
-
-  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFHJEeRCLVP6Csd9i3pL5fU8+ja4Tgb5UbJiUw5yKIAw
-  - &brv1-08 age14m00pq3uzpx7m9rat9rnmfn67gg9jskahe27r22n6ycut4g9vphq0nwzn6
-
-  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMOoYoXf1ypQp8a8b7aBLQWzvMN8KmAfrTfedAInp4sl
+  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMOoYoXf1ypQp8a8b7aBLQWzvMN8KmAfrTfedAInp4sl
   - &ttn1-01 age19lzcdagzwuamgjp3swhuhs45fzscymnjllxc6jpt0m96gkh6e4aq25nyur
-  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC41PTleG86zYfOcb0PpEZavPxVwM742ODpPKAEMimu6
+  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC41PTleG86zYfOcb0PpEZavPxVwM742ODpPKAEMimu6
   - &ttn1-02 age15gh7ckgjw0nrzjez4ur5xwdw06lukvsm8kg04hvszp884dw3s57qw3clum
-  # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN8IQ86vnA/HgASBEsOTbQ7qwUtNbdFi8CiX7g4Rgjoa
+  #   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN8IQ86vnA/HgASBEsOTbQ7qwUtNbdFi8CiX7g4Rgjoa
   - &ttn1-03 age1kpsp83j4fvq8hl5mpt70dtpc5p2jxj3vdampme3wwgpx3fw0vqqq7qj9xq
+  ## end host keys
 
 # Note: the first matching rule wins, so keep the specific rules above the
 # catch-all for the repository-level `.secrets.yaml`.
@@ -65,23 +36,17 @@ creation_rules:
   - path_regex: ^secrets-queue-runner\.yaml$
     key_groups:
     - age:
+      ## begin host list
       - *htz1-01
       - *htz1-02
       - *htz1-03
       - *htz1-04
       - *oxi1-01
       - *oxi1-02
-      - *brv1-01
-      - *brv1-02
-      - *brv1-03
-      - *brv1-04
-      - *brv1-05
-      - *brv1-06
-      - *brv1-07
-      - *brv1-08
       - *ttn1-01
       - *ttn1-02
       - *ttn1-03
+      ## end host list
       - *gaetan
       - *yuriy
   - path_regex: hosts/configs/htz1-01/secrets-grafana\.yaml$
