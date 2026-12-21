@@ -7,3 +7,10 @@ updates:
     groups:
       batch:
         patterns: ["*"]
+  - package-ecosystem: "nix"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      batch:
+        patterns: ["*"]
