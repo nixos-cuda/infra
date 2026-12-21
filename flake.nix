@@ -103,6 +103,13 @@
               files = "README\\.md$";
               entry = "${lib.getExe config.packages.update-readme} -i";
             };
+            actions-lock = {
+              enable = true;
+              name = "Check that all actions are locked";
+              always_run = true;
+              pass_filenames = false;
+              entry = "${lib.getExe pkgs.gh-actions-lock} --verify-local";
+            };
           };
           devshells.default.packages = [
             pkgs.sops
