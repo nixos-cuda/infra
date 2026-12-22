@@ -67,4 +67,6 @@
   ];
 
   programs.tmux.enable = true;
+
+  nixpkgs.overlays = [ inputs.self.overlays.hydra ];
 }

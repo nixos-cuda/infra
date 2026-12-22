@@ -36,8 +36,6 @@ in
     ./channels.nix
   ];
 
-  nixpkgs.overlays = [ inputs.self.overlays.hydra ];
-
   systemd.services.hydra-evaluator.environment = {
     HYDRA_PROGRAM_NIX_EVAL_JOBS = lib.mkForce "${ietsEvalJobs}";
     # The stock executable for IETS_NIX_FALLBACK=always, outside the service's PATH.

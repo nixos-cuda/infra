@@ -83,11 +83,9 @@ in
         inherit (cfg) mandatoryFeatures;
         inherit (hosts.${hostName}) speedFactor;
 
-        maxJobs = hosts.${hostName}.max-jobs;
+        maxJobs = lib.mkIf (lib.isInt hosts.${hostName}.max-jobs) hosts.${hostName}.max-jobs;
         supportedFeatures = defaultFeatures ++ cfg.extraSupportedFeatures;
       };
     };
-
-    nixpkgs.overlays = [ inputs.self.overlays.hydra ];
   };
 }
