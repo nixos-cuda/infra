@@ -15,12 +15,17 @@ in
   # agents themselves, hence the shared secrets file rather than a per-host one.
   sops.secrets.queue-runner-token = {
     sopsFile = ../../../../secrets-queue-runner.yaml;
-    owner = config.users.users.hydra-queue-runner.name;
+    # Conflicts with the builder
+    #owner = config.users.users.hydra-queue-runner.name;
     restartUnits = [ "hydra-queue-runner.service" ];
   };
 
+  systemd.services.hydra-queue-runner.serviceConfig.LoadCredential =
+    "token:${config.sops.secrets.queue-runner-token.path}";
   services = {
-    hydra.queueRunner.settings.tokenPaths = [ config.sops.secrets.queue-runner-token.path ];
+    hydra.queueRunner.settings.tokenPaths = [
+      "/run/credentials/hydra-queue-runner/token"
+    ];
 
     # The gRPC listener itself stays on localhost; Caddy terminates TLS for it,
     # which is also what the agents' `https://` endpoint expects.

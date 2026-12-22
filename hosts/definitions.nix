@@ -1,5 +1,6 @@
 let
   byOxide = "(provided by [Oxide computers](https://oxide.computer))";
+  ifdFeature = "hydra-eval-ifd";
 in
 {
   #############
@@ -13,8 +14,17 @@ in
     hwaddr = "04:42:1a:23:df:46";
     cores = 16;
     max-jobs = "auto";
+    speedFactor = 1;
     profiles = [
       ./configs/htz1-01
+      ../profiles/hydra-builder.nix
+      {
+        services.hydra-builder.settings = {
+          maxJobs = 1;
+          supportedFeatures = [ ifdFeature ];
+          mandatoryFeatures = [ ifdFeature ];
+        };
+      }
     ];
   };
   # AMD EPYC 9454P
@@ -26,6 +36,7 @@ in
     speedFactor = 10;
     profiles = [
       ./configs/htz1-02
+      { services.hydra-builder.settings.supportedFeatures = [ ifdFeature ]; }
     ];
   };
   # Ada GPU builder
@@ -71,7 +82,10 @@ in
     profiles = [
       ../profiles/hardware/oxide-32.nix
       ../profiles/hydra-builder.nix
-      { system.stateVersion = "25.05"; }
+      {
+        system.stateVersion = "25.05";
+        services.hydra-builder.settings.supportedFeatures = [ ifdFeature ];
+      }
     ];
   };
   oxi1-02 = {
@@ -83,7 +97,10 @@ in
     profiles = [
       ../profiles/hardware/oxide-32.nix
       ../profiles/hydra-builder.nix
-      { system.stateVersion = "25.05"; }
+      {
+        system.stateVersion = "25.05";
+        services.hydra-builder.settings.supportedFeatures = [ ifdFeature ];
+      }
     ];
   };
 
