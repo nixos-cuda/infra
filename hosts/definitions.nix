@@ -20,6 +20,7 @@ in
       ./configs/htz1-01
       ../profiles/hydra-builder.nix
       {
+        nix.settings.system-features = [ ifdFeature ];
         services.hydra-builder.settings = {
           maxJobs = 1;
           supportedFeatures = [ ifdFeature ];
@@ -38,7 +39,10 @@ in
     publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBEwzY+IkGbTLK7FDTVOHYEhYt9oxHGPx3p0pkMBReiZ";
     profiles = [
       ./configs/htz1-02
-      { services.hydra-builder.settings.supportedFeatures = [ ifdFeature ]; }
+      {
+        nix.settings.system-features = [ ifdFeature ];
+        services.hydra-builder.settings.supportedFeatures = [ ifdFeature ];
+      }
     ];
   };
   # Ada GPU builder
@@ -89,6 +93,7 @@ in
       ../profiles/hydra-builder.nix
       {
         system.stateVersion = "25.05";
+        nix.settings.system-features = [ ifdFeature ];
         services.hydra-builder.settings.supportedFeatures = [ ifdFeature ];
       }
     ];
@@ -105,6 +110,7 @@ in
       ../profiles/hydra-builder.nix
       {
         system.stateVersion = "25.05";
+        nix.settings.system-features = [ ifdFeature ];
         services.hydra-builder.settings.supportedFeatures = [ ifdFeature ];
       }
     ];
