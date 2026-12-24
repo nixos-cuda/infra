@@ -24,7 +24,7 @@ in
     "token:${config.sops.secrets.queue-runner-token.path}";
   services = {
     hydra.queueRunner.settings.tokenPaths = [
-      "/run/credentials/hydra-queue-runner/token"
+      "/run/credentials/hydra-queue-runner.service/token"
     ];
 
     # The gRPC listener itself stays on localhost; Caddy terminates TLS for it,
