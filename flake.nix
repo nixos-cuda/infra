@@ -2,7 +2,7 @@
   description = "NixOS configuration for nix-community CUDA infrastructure";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11-small";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11-small/nixexprs.tar.zst";
 
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
@@ -28,11 +28,15 @@
       url = "github:numtide/devshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    deploy-rs.url = "github:serokell/deploy-rs";
+    deploy-rs = {
+      url = "github:serokell/deploy-rs";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     dnscontrol-nix = {
-      url = "git+https://codeberg.org/hu5ky/dnscontrol-nix.git";
+      url = "https://codeberg.org/hu5ky/dnscontrol-nix/archive/main.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
     };
 
     git-hooks-nix = {
@@ -45,9 +49,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.git-hooks-nix.follows = "git-hooks-nix";
     };
-
-    # Includes restricted evaluation and legacy jobset lookup fixes after v0.4.1.
-    iets.url = "github:numtide/iets/1e5aae36bbc046f0d4086df95aea6ef60da50c3a";
+    iets = {
+      # Includes restricted evaluation and legacy jobset lookup fixes after v0.4.1.
+      url = "github:numtide/iets/1e5aae36bbc046f0d4086df95aea6ef60da50c3a";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Sources for grafana dashboards
     grafana-dashboards = {
