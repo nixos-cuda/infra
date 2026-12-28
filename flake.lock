@@ -22,11 +22,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1797272072,
-        "narHash": "sha256-KFW8PbTm27l0LlIF98I5TprjrFcnWW5trr3DjbMG04U=",
+        "lastModified": 1798042246,
+        "narHash": "sha256-kGDkmMIvKt7Kiq3tzIa+iHVVG2SPH+6tNcbm57sp65U=",
         "owner": "serokell",
         "repo": "deploy-rs",
-        "rev": "0dda8bf218e333833cb7490fab343f86c5e26237",
+        "rev": "0ce0cab976b2b9fad4ebbe21d366300830f4a67a",
         "type": "github"
       },
       "original": {
@@ -188,11 +188,11 @@
     "harmonia": {
       "flake": false,
       "locked": {
-        "lastModified": 1797783688,
-        "narHash": "sha256-A1hLsVOK5ZoWhOgu5qrs7hDigN8GBpcCPpoRxz6I3uk=",
+        "lastModified": 1798007377,
+        "narHash": "sha256-+o1mYgfAQHR3OVPqPNhUcO9fbt9YJaGaedmxXZJKy6A=",
         "owner": "nix-community",
         "repo": "harmonia",
-        "rev": "f97ec1c297744ba7e34dca0f8c02b4ebd61e35ab",
+        "rev": "4d0dcdf60912145cd294d9fab30f662ca016a1db",
         "type": "github"
       },
       "original": {
@@ -331,11 +331,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1797952105,
-        "narHash": "sha256-vwfn7yckEK82yhwg8zwH/EjKoZJwaeQklFAaBf0RXhc=",
+        "lastModified": 1798091104,
+        "narHash": "sha256-Go0W2sqBo3gsHQKhza1DhuMtTr6SoIzO/ilg6BIJZMQ=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "80eb0ce91dc194eea5b54621944d7fcdb9a2a15c",
+        "rev": "ad135c11eae95cad9e5c1c57fd6917ae0b2d58f9",
         "type": "github"
       },
       "original": {
