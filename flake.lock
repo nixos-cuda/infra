@@ -18,7 +18,9 @@
     "deploy-rs": {
       "inputs": {
         "flake-compat": "flake-compat",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
         "utils": "utils"
       },
       "locked": {
@@ -85,15 +87,13 @@
       "locked": {
         "lastModified": 1789221426,
         "narHash": "sha256-17ayPsWcCDLxKExA6XlfIICsgnpA1WefQB0f1r8ON2I=",
-        "ref": "refs/heads/main",
         "rev": "82966794e1d3c790cafd2311c16c71bca80b76fa",
-        "revCount": 22,
-        "type": "git",
-        "url": "https://codeberg.org/hu5ky/dnscontrol-nix.git"
+        "type": "tarball",
+        "url": "https://codeberg.org/api/v1/repos/hu5ky/dnscontrol-nix/archive/82966794e1d3c790cafd2311c16c71bca80b76fa.tar.gz"
       },
       "original": {
-        "type": "git",
-        "url": "https://codeberg.org/hu5ky/dnscontrol-nix.git"
+        "type": "tarball",
+        "url": "https://codeberg.org/hu5ky/dnscontrol-nix/archive/main.tar.gz"
       }
     },
     "flake-compat": {
@@ -243,7 +243,9 @@
     "iets": {
       "inputs": {
         "crane": "crane",
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
         "lastModified": 1796853652,
@@ -283,66 +285,15 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1743014863,
-        "narHash": "sha256-jAIUqsiN2r3hCuHji80U7NNEafpIMBXiwKlSrjWMlpg=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "bd3bac8bfb542dbde7ffffb6987a1a1f9d41699f",
-        "type": "github"
+        "lastModified": 1798433153,
+        "narHash": "sha256-QXPz88DNXHmNkWVIWeDVORya/8qotMcDnrapTCqGbe8=",
+        "rev": "c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/26.11-small/nixos-26.11.3810.c0e0185d28c3/nixexprs.tar.zst"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1747958103,
-        "narHash": "sha256-qmmFCrfBwSHoWw7cVK4Aj+fns+c54EBP8cGqp/yK410=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "fe51d34885f7b5e3e7b59572796e1bcb427eccb1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixpkgs-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_4": {
-      "locked": {
-        "lastModified": 1798091104,
-        "narHash": "sha256-Go0W2sqBo3gsHQKhza1DhuMtTr6SoIzO/ilg6BIJZMQ=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "ad135c11eae95cad9e5c1c57fd6917ae0b2d58f9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-26.11-small",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-26.11-small/nixexprs.tar.zst"
       }
     },
     "root": {
@@ -359,7 +310,7 @@
         "hydra-github-app": "hydra-github-app",
         "iets": "iets",
         "nix-darwin": "nix-darwin",
-        "nixpkgs": "nixpkgs_4",
+        "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix"
       }
     },
@@ -400,7 +351,9 @@
     },
     "treefmt-nix": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
         "lastModified": 1753772294,
