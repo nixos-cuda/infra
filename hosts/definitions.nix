@@ -56,7 +56,7 @@ in
       name = "RTX 4000 ada (SFF)";
       arch = "Ada Lovelace";
     };
-    publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMtqgoU8yr3YYFuDIRwm+BbxnkYVtdJ5H0ue66QL+/8K";
+    publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIJnN2QprSW/RBkQQuUDezsqjGrsGak5Fo897CkysGvB";
     profiles = [
       ./configs/htz1-03
     ];
@@ -72,7 +72,7 @@ in
       name = "GeForce GTX 1080";
       arch = "Pascal";
     };
-    publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIJnN2QprSW/RBkQQuUDezsqjGrsGak5Fo897CkysGvB";
+    publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMtqgoU8yr3YYFuDIRwm+BbxnkYVtdJ5H0ue66QL+/8K";
     profiles = [
       ./configs/htz1-04
     ];
