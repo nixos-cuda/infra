@@ -34,6 +34,10 @@ in
         inherit (config.services.hydra.queueRunner) grpc;
       in
       ''
+        timeouts /runner.v1.RunnerService/BuildLog {
+          read_timeout 30m
+        }
+
         reverse_proxy h2c://${grpc.address}:${toString grpc.port} {
           # Agents keep one long-lived HTTP/2 channel open and stream build
           # logs over it, so nothing here may buffer or time out.
